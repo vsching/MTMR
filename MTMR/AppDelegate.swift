@@ -112,6 +112,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         createMenu()
     }
 
+    @objc func switchPreset(_: Any?) {
+        PresetManager.shared.toggle()
+    }
+
     @objc func requestAccessibility(_: Any?) {
         AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeRetainedValue() as NSString: true] as NSDictionary)
     }
@@ -148,6 +152,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(toggleBlackList)
         menu.addItem(startAtLogin)
         menu.addItem(multitouchGestures)
+        menu.addItem(withTitle: "Switch Preset", action: #selector(switchPreset(_:)), keyEquivalent: "S")
         menu.addItem(withTitle: "Request Accessibility Permission", action: #selector(requestAccessibility(_:)), keyEquivalent: "")
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")

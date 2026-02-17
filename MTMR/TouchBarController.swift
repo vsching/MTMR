@@ -76,7 +76,7 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
 
     var touchBar: NSTouchBar!
 
-    fileprivate var lastPresetPath = ""
+    private(set) var lastPresetPath = ""
     var jsonItems: [BarItemDefinition] = []
     var itemDefinitions: [NSTouchBarItem.Identifier: BarItemDefinition] = [:]
     var items: [NSTouchBarItem.Identifier: NSTouchBarItem] = [:]
@@ -375,7 +375,11 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
         case let .music(interval: interval, disableMarquee: disableMarquee):
             barItem = MusicBarItem(identifier: identifier, interval: interval, disableMarquee: disableMarquee)
         case let .group(items: items):
-            barItem = GroupBarItem(identifier: identifier, items: items)
+            let groupItem = GroupBarItem(identifier: identifier, items: items)
+            if case let .title(title)? = item.additionalParameters[.title] {
+                groupItem.collapsedRepresentationLabel = title
+            }
+            barItem = groupItem
         case .nightShift:
             barItem = NightShiftBarItem(identifier: identifier)
         case .dnd:

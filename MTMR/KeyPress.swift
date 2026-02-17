@@ -130,6 +130,29 @@ func sendKeyCombo(keyCode: CGKeyCode, modifiers: CGEventFlags) {
     debugLog("Posted key events for keyCode=\(keyCode)")
 }
 
+func typeText(_ text: String) {
+    // Copy to clipboard, then paste with Cmd+V
+    let pasteboard = NSPasteboard.general
+    let oldContents = pasteboard.string(forType: .string)
+    pasteboard.clearContents()
+    pasteboard.setString(text, forType: .string)
+    sendKeyCombo(keyCode: 9, modifiers: .maskCommand) // Cmd+V
+    // Restore old clipboard after a short delay
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+        pasteboard.clearContents()
+        if let old = oldContents {
+            pasteboard.setString(old, forType: .string)
+        }
+    }
+}
+
+func sendKeyComboThenEnter(keyCode: CGKeyCode) {
+    sendKeyCombo(keyCode: keyCode, modifiers: .maskCommand)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+        sendKeyCombo(keyCode: 36, modifiers: []) // 36 = Return/Enter
+    }
+}
+
 // MARK: - Direct Volume Control
 
 func adjustVolume(by step: Float32) {

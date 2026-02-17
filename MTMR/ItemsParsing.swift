@@ -165,6 +165,67 @@ class SupportedTypesHolder {
             )
         },
 
+        "skillsGroup": { _ in
+            let skills: [(String, String)] = [
+                ("epic-start", "/epic-start"),
+                ("epic-plan", "/epic-plan"),
+                ("epic-build", "/epic-build"),
+                ("epic-review", "/epic-review"),
+                ("pre-review", "/pre-review"),
+                ("tech-review", "/review-technical"),
+                ("data-review", "/review-data"),
+            ]
+            let backItem = BarItemDefinition(
+                type: .staticButton(title: "← Back"),
+                actions: [Action(trigger: .singleTap, value: .custom(closure: {
+                    TouchBarController.shared.reloadPreset(path: TouchBarController.shared.lastPresetPath)
+                }))],
+                action: .none,
+                legacyLongAction: .none,
+                additionalParameters: [.align: .align(.left)]
+            )
+            let skillItems: [BarItemDefinition] = [backItem] + skills.map { (label, command) in
+                BarItemDefinition(
+                    type: .staticButton(title: label),
+                    actions: [Action(trigger: .singleTap, value: .custom(closure: { typeText(command) }))],
+                    action: .none,
+                    legacyLongAction: .none,
+                    additionalParameters: [.align: .align(.center), .width: .width(120)]
+                )
+            }
+            return (
+                item: .group(items: skillItems),
+                actions: [],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [.title: .title("Skills")]
+            )
+        },
+
+        "presetToggle1": { _ in
+            return (
+                item: .staticButton(title: "T1"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { PresetManager.shared.toggle() }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "presetToggle2": { _ in
+            return (
+                item: .staticButton(title: "T2"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { PresetManager.shared.toggle() }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
         "cmd1": { _ in
             return (
                 item: .staticButton(title: "⌘1"),
@@ -206,6 +267,54 @@ class SupportedTypesHolder {
                 item: .staticButton(title: "⌘4"),
                 actions: [
                     Action(trigger: .singleTap, value: .custom(closure: { sendKeyCombo(keyCode: 21, modifiers: .maskCommand) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd1enter": { _ in
+            return (
+                item: .staticButton(title: "⌘1↵"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyComboThenEnter(keyCode: 18) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd2enter": { _ in
+            return (
+                item: .staticButton(title: "⌘2↵"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyComboThenEnter(keyCode: 19) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd3enter": { _ in
+            return (
+                item: .staticButton(title: "⌘3↵"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyComboThenEnter(keyCode: 20) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd4enter": { _ in
+            return (
+                item: .staticButton(title: "⌘4↵"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyComboThenEnter(keyCode: 21) }))
                 ],
                 legacyAction: .none,
                 legacyLongAction: .none,
