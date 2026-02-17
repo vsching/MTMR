@@ -79,7 +79,7 @@ class SupportedTypesHolder {
             return (
                 item: .staticButton(title: ""),
                 actions: [
-                    Action(trigger: .singleTap, value: .hidKey(keycode: NX_KEYTYPE_BRIGHTNESS_UP))
+                    Action(trigger: .singleTap, value: .custom(closure: { adjustBrightness(by: 1.0/16.0) }))
                 ],
                 legacyAction: .none,
                 legacyLongAction: .none,
@@ -92,7 +92,7 @@ class SupportedTypesHolder {
             return (
                 item: .staticButton(title: ""),
                 actions: [
-                    Action(trigger: .singleTap, value: .hidKey(keycode: NX_KEYTYPE_BRIGHTNESS_DOWN))
+                    Action(trigger: .singleTap, value: .custom(closure: { adjustBrightness(by: -1.0/16.0) }))
                 ],
                 legacyAction: .none,
                 legacyLongAction: .none,
@@ -131,7 +131,7 @@ class SupportedTypesHolder {
             return (
                 item: .staticButton(title: ""),
                 actions: [
-                    Action(trigger: .singleTap, value: .hidKey(keycode: NX_KEYTYPE_SOUND_DOWN))
+                    Action(trigger: .singleTap, value: .custom(closure: { adjustVolume(by: -1.0/16.0) }))
                 ],
                 legacyAction: .none,
                 legacyLongAction: .none,
@@ -144,7 +144,7 @@ class SupportedTypesHolder {
             return (
                 item: .staticButton(title: ""),
                 actions: [
-                    Action(trigger: .singleTap, value: .hidKey(keycode: NX_KEYTYPE_SOUND_UP))
+                    Action(trigger: .singleTap, value: .custom(closure: { adjustVolume(by: 1.0/16.0) }))
                 ],
                 legacyAction: .none,
                 legacyLongAction: .none,
@@ -162,6 +162,54 @@ class SupportedTypesHolder {
                 legacyAction: .none,
                 legacyLongAction: .none,
                 parameters: [.image: imageParameter]
+            )
+        },
+
+        "cmd1": { _ in
+            return (
+                item: .staticButton(title: "⌘1"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyCombo(keyCode: 18, modifiers: .maskCommand) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd2": { _ in
+            return (
+                item: .staticButton(title: "⌘2"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyCombo(keyCode: 19, modifiers: .maskCommand) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd3": { _ in
+            return (
+                item: .staticButton(title: "⌘3"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyCombo(keyCode: 20, modifiers: .maskCommand) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
+            )
+        },
+
+        "cmd4": { _ in
+            return (
+                item: .staticButton(title: "⌘4"),
+                actions: [
+                    Action(trigger: .singleTap, value: .custom(closure: { sendKeyCombo(keyCode: 21, modifiers: .maskCommand) }))
+                ],
+                legacyAction: .none,
+                legacyLongAction: .none,
+                parameters: [:]
             )
         },
 
@@ -752,6 +800,10 @@ struct Source: Decodable, SourceProtocol {
 
     init(filePath: String) {
         self.init(filePath: filePath, base64: nil, inline: nil)
+    }
+
+    init(inline: String) {
+        self.init(filePath: nil, base64: nil, inline: inline)
     }
 }
 

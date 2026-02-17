@@ -14,13 +14,12 @@
 static io_connect_t get_event_driver(void)
 {
     static  mach_port_t sEventDrvrRef = 0;
-    mach_port_t masterPort, service, iter;
+    mach_port_t service, iter;
     kern_return_t    kr;
-    
+
     if (!sEventDrvrRef)
     {
-        kr = IOMasterPort( bootstrap_port, &masterPort );
-        kr = IOServiceGetMatchingServices( masterPort, IOServiceMatching( kIOHIDSystemClass ), &iter );
+        kr = IOServiceGetMatchingServices( kIOMainPortDefault, IOServiceMatching( kIOHIDSystemClass ), &iter );
         service = IOIteratorNext( iter );
         kr = IOServiceOpen( service, mach_task_self(),
                            kIOHIDParamConnectType, &sEventDrvrRef );

@@ -22,7 +22,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         SUUpdater.shared().automaticallyChecksForUpdates = true
         SUUpdater.shared().checkForUpdatesInBackground()
 
-        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeRetainedValue() as NSString: true] as NSDictionary)
+        // Accessibility check - silent, no prompt popup
+        _ = AXIsProcessTrusted()
 
         TouchBarController.shared.setupControlStripPresence()
 
@@ -111,6 +112,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         createMenu()
     }
 
+    @objc func requestAccessibility(_: Any?) {
+        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeRetainedValue() as NSString: true] as NSDictionary)
+    }
+
     func createMenu() {
         let menu = NSMenu()
 
@@ -143,6 +148,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(toggleBlackList)
         menu.addItem(startAtLogin)
         menu.addItem(multitouchGestures)
+        menu.addItem(withTitle: "Request Accessibility Permission", action: #selector(requestAccessibility(_:)), keyEquivalent: "")
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu

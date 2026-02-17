@@ -135,14 +135,33 @@ class CustomButtonTouchBarItem: NSCustomTouchBarItem, NSGestureRecognizerDelegat
         return true
     }
     
+    static func log(_ msg: String) {
+        let path = "/tmp/mtmr_debug.log"
+        let line = "\(Date()): \(msg)\n"
+        if let data = line.data(using: .utf8) {
+            if FileManager.default.fileExists(atPath: path) {
+                if let fh = FileHandle(forWritingAtPath: path) {
+                    fh.seekToEndOfFile()
+                    fh.write(data)
+                    fh.closeFile()
+                }
+            } else {
+                FileManager.default.createFile(atPath: path, contents: data)
+            }
+        }
+    }
+
     func callActions(for trigger: Action.Trigger) {
         let itemActions = self.actions.filter { $0.trigger == trigger }
+        CustomButtonTouchBarItem.log("callActions trigger=\(trigger) total=\(actions.count) matched=\(itemActions.count)")
         for itemAction in itemActions {
+            CustomButtonTouchBarItem.log("executing closure")
             itemAction.closure?()
         }
     }
-    
+
     @objc func handleGestureSingleTap() {
+        CustomButtonTouchBarItem.log("singleTap title=\(title)")
         callActions(for: .singleTap)
     }
     
